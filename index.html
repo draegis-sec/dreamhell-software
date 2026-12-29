@@ -340,11 +340,12 @@ const SEED = [
    name:"DREAMHELL Overdrive", tag:"La herramienta detrás del mantenimiento.",
    plat:"Windows", aud:"Integrada al servicio de mantenimiento",
    desc:"Es el programa con el que hago el mantenimiento: diagnostica, limpia y optimiza tu computador para que vuelva a ir rápido y estable, con asistencia de IA. Detecta lo que lo pone lento, libera espacio y pone todo a punto.\n\nNo es un producto que vendamos por separado: viene integrado en el servicio de mantenimiento y optimización de computadores."},
-  {id:"draegis", sect:"software", icon:"🔐", status:"wip", price:"Gratis",
-   name:"Draegis", tag:"Tus contraseñas, seguras y a la mano.",
-   plat:"Android · Web (PWA)", aud:"Público general",
-   desc:"Seguridad personal 100% local, con el sello de la casa (Draegis es la imagen de DREAMHELL).\n\n• Crea claves y frases imposibles de adivinar, con medidor de fuerza.\n• Bóveda cifrada (AES-256) que vive solo en tu teléfono, nunca en internet.\n• Te avisa cuáles claves son débiles o repetidas.\n• Te acompaña paso a paso a recuperar cuentas robadas (WhatsApp, Gmail, banco) y a activar la verificación en 2 pasos.\n\nGratis y privado: si olvidas la clave maestra, nadie —ni Draegis— puede abrir tu bóveda."},
-  {id:"leviathan", sect:"software", icon:"📱", status:"ok", price:"Con licencia", nivel:[4,"Protección fuerte"],
+  {id:"draegis", sect:"tech", icon:"🔐", status:"ok", nivel:[4,"Protección de cuentas"],
+   tipo:"Parte del servicio de seguridad", parte:"mi servicio de seguridad",
+   name:"Draegis Security Manager", tag:"Tus contraseñas y tus cuentas, bajo tu control.",
+   plat:"Android · Web (PWA)", aud:"Parte del servicio de seguridad",
+   desc:"Contamos con un asistente de gestión de seguridad y contraseñas, totalmente privado. Guarda y organiza tus claves, genera contraseñas fuertes, te avisa de las débiles o repetidas, activa la verificación en dos pasos y te acompaña paso a paso a recuperar cuentas robadas (WhatsApp, Gmail, banco).\n\nPrivacidad real: sin anuncios y sin intervención de terceros. Toda tu información se cifra (AES-256) y permanece únicamente en tu dispositivo; nunca se envía a ningún servidor ni se comparte con nadie. Si olvidas la clave maestra, nadie —ni nosotros— puede abrir tu bóveda."},
+  {id:"leviathan", sect:"tech", icon:"📱", status:"ok", price:"Con licencia", nivel:[4,"Protección fuerte"],
    name:"LEVIATHAN Mobile", tag:"Un toque. Celular protegido.",
    plat:"Android", aud:"Usuarios y técnicos",
    desc:"Convierte tu teléfono en una fortaleza, sin root y en español.\n\n• Páginas falsas bloqueadas y estafas detectadas al instante.\n• Conexión oculta en cualquier Wi-Fi (privacidad).\n• APK revisados antes de instalar y archivos peligrosos aislados.\n• Revisión de seguridad del equipo e inventario de tu red.\n• Ayuda inmediata si algo pasa.\n\nUna edición fácil para cualquiera (Usuarios) y otra completa para técnicos."},
@@ -375,14 +376,28 @@ const SEED = [
    desc:"El motor de dictado por voz (whisper.cpp) que usan Finance y Mindcore para convertir tu voz en texto. Rápido, preciso y sin conexión."}
 ];
 
-const STORE="dreamhell_catalog_v2";
+const STORE="dreamhell_catalog_v3";
 const SECTS=[
   {k:"servicio", label:"Servicios que ofrezco", icon:"💼", sub:"Lo que hago por ti. Empieza por aquí."},
   {k:"software", label:"Nuestro software", icon:"🧩", sub:"Programas y apps propios, muchos con inteligencia artificial integrada."},
-  {k:"tech", label:"Tecnología de seguridad", icon:"🛡️", sub:"El motor con el que hago las auditorías. No se vende suelto; es parte del servicio."},
+  {k:"tech", label:"Tecnología de seguridad", icon:"🛡️", sub:"Mis apps y herramientas de seguridad: el motor de mis auditorías y las apps con las que protejo a mis clientes."},
   {k:"infra", label:"Infraestructura", icon:"🤖", sub:"La base que comparten los programas."}
 ];
 const STATUS_TXT={ok:"Disponible",wip:"En desarrollo",plan:"Planeado"};
+const SERVICIO_INTRO=`<div style="background:rgba(148,163,184,.07);border:1px solid rgba(148,163,184,.18);border-radius:16px;padding:18px 20px;margin:0 0 18px">
+  <p style="margin:0 0 10px"><b>Soy Abraham, de DREAMHELL Software (marca Draegis).</b> Desde Sahagún, Córdoba, ayudo a personas, negocios y empresas a tener su tecnología <b>segura, rápida y en orden</b>, de forma presencial o remota.</p>
+  <p style="margin:0 0 10px">Lo hago con cuatro servicios: <b>auditoría de seguridad</b>, <b>mantenimiento y optimización de computadores</b>, <b>software a tu medida</b> y <b>recuperación de datos</b> — apoyado en mis propias herramientas y apps de seguridad.</p>
+  <p style="margin:0 0 6px"><b>✦ Mis asistentes de inteligencia artificial.</b> Esto es lo que me diferencia: mis programas traen asistentes de IA que <b>funcionan en tu propio equipo, sin internet</b>, así tus datos nunca salen de ahí:</p>
+  <ul style="margin:0;padding-left:18px;line-height:1.75">
+    <li><b>Finance</b> — te organiza los cobros y las cuentas.</li>
+    <li><b>Creative</b> — 7 agentes (Nexus, Vector, Chroma, Tech, Workflow…) para talleres de impresión.</li>
+    <li><b>Gaming</b> — 6 agentes (Draco, Vector, Frame, Link, Volt, Vault) para optimizar el PC.</li>
+    <li><b>Mindcore</b> — asistentes para psicólogos, con los datos del paciente cifrados.</li>
+    <li><b>Nemesis</b> — agentes que diagnostican y blindan tu equipo en la auditoría.</li>
+    <li><b>Lázaro</b> (Recovery Lab) — entiende órdenes en español y recupera tus archivos.</li>
+  </ul>
+  <p style="margin:10px 0 0;opacity:.88">Todos se apoyan en mi <b>Motor IA propio</b> (local), la misma base para toda la suite.</p>
+</div>`;
 const STATUS_DOT={ok:"ok",wip:"wip",plan:"plan"};
 
 let data=load(), activeSect="all", query="", editId=null, detailId=null;
@@ -414,6 +429,17 @@ function badgesHTML(d,big){
 }
 function lead(d){const t=(d.desc||"").split("\n")[0];return t.length>120?t.slice(0,117)+"…":t;}
 
+function platHTML(d){
+  const p=(d.plat||"").toLowerCase();
+  const chip=t=>`<span style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;padding:2px 9px;border-radius:999px;background:rgba(148,163,184,.12);border:1px solid rgba(148,163,184,.22);color:#cbd5e1;margin:0 5px 0 0">${t}</span>`;
+  let h="";
+  if(/windows/.test(p)) h+=chip("🖥️ PC");
+  if(/linux|kali/.test(p)) h+=chip("🖥️ PC (Linux)");
+  if(/android/.test(p)) h+=chip("🤖 Android");
+  if(/ios|iphone|ipad/.test(p)) h+=chip("🍎 iPhone/iPad");
+  if(/web|pwa/.test(p)) h+=chip("🌐 Web");
+  return h?`<div style="margin:2px 0 8px">${h}</div>`:"";
+}
 function card(d){
   const st=STATUS_DOT[d.status]||"";
   const isSvc=d.sect==="servicio";
@@ -424,6 +450,7 @@ function card(d){
       <div class="ctitle"><h3>${esc(d.name)}</h3><div class="tag">${esc(d.tag||"")}</div></div>
     </div>
     ${isSvc?`<div class="clead">${esc(lead(d))}</div>`:""}
+    ${platHTML(d)}
     <div class="badges">${badgesHTML(d)}</div>
     ${d.nivel?shieldMini(d.nivel):""}
     <div class="cfoot">
@@ -459,6 +486,7 @@ function render(){
     const s=SECTS.find(x=>x.k===k)||{icon:"•",label:k,sub:""};
     html+=`<div class="secttl"><span class="ic">${s.icon}</span><h2>${s.label}</h2><div class="ln"></div><span class="n">${items.length}</span></div>`;
     if(s.sub)html+=`<p class="secsub">${s.sub}</p>`;
+    if(k==="servicio")html+=SERVICIO_INTRO;
     html+=`<div class="grid">${items.map(card).join("")}</div>`;
   });
   main.innerHTML=html;bindCards();
