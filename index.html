@@ -3,8 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f1424">
 <title>DREAMHELL Software — Servicios y software</title>
 <style>
+  html{color-scheme:dark}
   :root{
     --navy:#0f1424; --navy2:#1a2140; --panel:#141b30; --card:#161d33;
     --teal:#00c2b2; --teal-d:#00a79e; --teal-dd:#0a8e86;
@@ -118,6 +120,7 @@
   .ov.show{display:flex}
   .modal{background:var(--panel);border:1px solid var(--line2);border-radius:16px;width:100%;max-width:560px;box-shadow:var(--shadow);animation:pop .18s ease}
   @keyframes pop{from{transform:translateY(12px) scale(.98);opacity:0}to{transform:none;opacity:1}}
+  @media (prefers-reduced-motion:reduce){.modal{animation:none}}
   .mhead{padding:20px 22px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
   .mhead h3{font-size:17px;font-weight:800}
   .mhead .x,.dhead .x{cursor:pointer;color:var(--soft);font-size:23px;line-height:1;background:none;border:none}
@@ -183,7 +186,7 @@
     <div class="tbrow">
       <div class="search">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
-        <input id="q" type="text" placeholder="Buscar servicio, programa, para quién...">
+        <input id="q" type="search" aria-label="Buscar" autocomplete="off" placeholder="Buscar servicio, programa, para quién…">
       </div>
       <button class="btn" id="btnExport">⬇ Exportar</button>
       <button class="btn primary" id="btnAdd">＋ Agregar</button>
@@ -210,7 +213,7 @@
 <div class="ov" id="ovD">
   <div class="modal">
     <div class="dhead">
-      <button class="x" id="dClose">×</button>
+      <button class="x" id="dClose" aria-label="Cerrar">×</button>
       <div class="dico" id="d_ico">⬢</div>
       <div class="dwm" id="d_sec">SECCIÓN</div>
       <h3 id="d_name">Nombre</h3>
@@ -238,42 +241,42 @@
 <!-- Agregar / editar -->
 <div class="ov" id="ov">
   <div class="modal">
-    <div class="mhead"><h3 id="mttl">Agregar</h3><button class="x" id="mClose">×</button></div>
+    <div class="mhead"><h3 id="mttl">Agregar</h3><button class="x" id="mClose" aria-label="Cerrar">×</button></div>
     <div class="mbody">
-      <div class="fld"><label>Nombre</label><input id="f_name" placeholder="DREAMHELL ..."></div>
-      <div class="fld"><label>Frase corta (el gancho)</label><input id="f_tag" placeholder="Tu equipo como nuevo"></div>
-      <div class="fld"><label>Descripción completa</label><textarea id="f_desc" placeholder="Qué hace, qué incluye, para qué sirve..."></textarea></div>
+      <div class="fld"><label for="f_name">Nombre</label><input id="f_name" autocomplete="off" placeholder="DREAMHELL …"></div>
+      <div class="fld"><label for="f_tag">Frase corta (el gancho)</label><input id="f_tag" autocomplete="off" placeholder="Tu equipo como nuevo"></div>
+      <div class="fld"><label for="f_desc">Descripción completa</label><textarea id="f_desc" placeholder="Qué hace, qué incluye, para qué sirve…"></textarea></div>
       <div class="frow">
-        <div class="fld"><label>Sección</label><select id="f_sect">
+        <div class="fld"><label for="f_sect">Sección</label><select id="f_sect">
           <option value="servicio">Servicio</option>
           <option value="software">Software</option>
           <option value="tech">Tecnología de seguridad</option>
           <option value="infra">Infraestructura (interno)</option>
         </select></div>
-        <div class="fld"><label>Ícono (emoji)</label><input id="f_icon" placeholder="⚡" maxlength="4"></div>
+        <div class="fld"><label for="f_icon">Ícono (emoji)</label><input id="f_icon" autocomplete="off" placeholder="⚡" maxlength="4"></div>
       </div>
       <div class="frow">
-        <div class="fld"><label>Plataforma</label><input id="f_plat" placeholder="Windows / Android / Web"></div>
-        <div class="fld"><label>Para quién</label><input id="f_aud" placeholder="Hogares y negocios"></div>
+        <div class="fld"><label for="f_plat">Plataforma</label><input id="f_plat" autocomplete="off" placeholder="Windows / Android / Web"></div>
+        <div class="fld"><label for="f_aud">Para quién</label><input id="f_aud" autocomplete="off" placeholder="Hogares y negocios"></div>
       </div>
       <div class="frow">
-        <div class="fld"><label>Precio / licencia</label><select id="f_price">
+        <div class="fld"><label for="f_price">Precio / licencia</label><select id="f_price">
           <option value="">—</option><option value="Gratis">Gratis</option>
           <option value="Con licencia">Con licencia</option>
         </select></div>
-        <div class="fld"><label>Estado</label><select id="f_status">
+        <div class="fld"><label for="f_status">Estado</label><select id="f_status">
           <option value="ok">Disponible</option><option value="wip">En desarrollo</option><option value="plan">Planeado</option>
         </select></div>
       </div>
       <div class="ckrow"><input type="checkbox" id="f_ai"><label for="f_ai">Tiene agentes de inteligencia artificial</label></div>
       <div class="frow">
-        <div class="fld"><label>Nivel de protección (0 = ninguno)</label><select id="f_nivel">
+        <div class="fld"><label for="f_nivel">Nivel de protección (0 = ninguno)</label><select id="f_nivel">
           <option value="0">—</option><option value="1">1 · Básico</option><option value="2">2 · Medio</option>
           <option value="3">3 · Bueno</option><option value="4">4 · Fuerte</option><option value="5">5 · Máximo</option>
         </select></div>
-        <div class="fld"><label>Etiqueta del nivel</label><input id="f_nivellab" placeholder="Nivel empresa"></div>
+        <div class="fld"><label for="f_nivellab">Etiqueta del nivel</label><input id="f_nivellab" autocomplete="off" placeholder="Nivel empresa"></div>
       </div>
-      <div class="fld"><label>Versión / nota (opcional)</label><input id="f_ver" placeholder="v2.1"></div>
+      <div class="fld"><label for="f_ver">Versión / nota (opcional)</label><input id="f_ver" autocomplete="off" placeholder="v2.1"></div>
     </div>
     <div class="mfoot">
       <button class="del" id="mDel" style="visibility:hidden">🗑 Eliminar</button>
@@ -407,7 +410,7 @@ let data=load(), activeSect="all", query="", editId=null, detailId=null;
 function load(){try{const s=JSON.parse(localStorage.getItem(STORE));if(s&&Array.isArray(s)&&s.length)return s;}catch(e){}return JSON.parse(JSON.stringify(SEED));}
 function save(){localStorage.setItem(STORE,JSON.stringify(data));}
 function esc(s){return(s||"").replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
-function iconHTML(d){return (d.icon&&d.icon.startsWith("img:"))?`<img src="${esc(d.icon.slice(4))}">`:esc(d.icon||"⬢");}
+function iconHTML(d){return (d.icon&&d.icon.startsWith("img:"))?`<img src="${esc(d.icon.slice(4))}" alt="${esc(d.name||'')}" loading="lazy">`:esc(d.icon||"⬢");}
 
 function tipoTxt(d){
   if(d.tipo)return d.tipo;
@@ -446,7 +449,7 @@ function card(d){
   const st=STATUS_DOT[d.status]||"";
   const isSvc=d.sect==="servicio";
   return `<div class="card ${isSvc?'svc':''}" data-open="${d.id}">
-    <button class="edit" data-edit="${d.id}">✎</button>
+    <button class="edit" data-edit="${d.id}" aria-label="Editar">✎</button>
     <div class="chead">
       <div class="cico">${iconHTML(d)}</div>
       <div class="ctitle"><h3>${esc(d.name)}</h3><div class="tag">${esc(d.tag||"")}</div></div>
